@@ -23,6 +23,7 @@ typedef struct _EVALUATION_CONTEXT
 {
 	unsigned int file_size;
 	unsigned int entry_point;
+    RULE* rule;
 
 } EVALUATION_CONTEXT;
 
