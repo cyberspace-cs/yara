@@ -32,11 +32,11 @@ limitations under the License.
 
 
 int _yr_compiler_push_file(
-    YARA_COMPILER* compiler,
+    YR_COMPILER* compiler,
     FILE* fh);
 
 
 FILE* _yr_compiler_pop_file(
-    YARA_COMPILER* compiler);
+    YR_COMPILER* compiler);
 
 #endif
