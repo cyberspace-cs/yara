@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2007-2013. The YARA Authors. All Rights Reserved.
+Copyright (c) 2007-2014. The YARA Authors. All Rights Reserved.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -28,10 +28,15 @@ limitations under the License.
 
 typedef struct _SIZED_STRING
 {
-    int length;
-    int flags;
-    char c_string[1];
+  int length;
+  int flags;
+  char c_string[1];
 
 } SIZED_STRING;
+
+
+int sized_string_cmp(
+  SIZED_STRING* s1,
+  SIZED_STRING* s2);
 
 #endif
