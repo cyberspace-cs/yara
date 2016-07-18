@@ -44,8 +44,8 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #endif
 
 #include <stdlib.h>
-#include <stdint.h>
 
+#include <yara/integers.h>
 #include <yara/utils.h>
 
 
