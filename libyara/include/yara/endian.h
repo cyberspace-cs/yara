@@ -30,19 +30,38 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifndef YR_ENDIAN_H
 #define YR_ENDIAN_H
 
+#include <stdint.h>
 #include <config.h>
 
-#if defined(__GNUC__)
+#define GCC_48 (__GNUC__ == 4 && __GNUC_MINOR__ >= 8)
+
+#if (defined(__has_builtin) && __has_builtin(__builtin_bswap16)) || GCC_48
 #define yr_bswap16(x) __builtin_bswap16(x)
-#define yr_bswap32(x) __builtin_bswap32(x)
-#define yr_bswap64(x) __builtin_bswap64(x)
 #elif defined(_MSC_VER)
 #define yr_bswap16(x) _byteswap_ushort(x)
+#else
+uint16_t _yr_bswap16(uint16_t x);
+#define yr_bswap16(x) _yr_bswap16(x)
+#endif
+
+#if (defined(__has_builtin) && __has_builtin(__builtin_bswap32)) || GCC_48
+#define yr_bswap32(x) __builtin_bswap32(x)
+#elif defined(_MSC_VER)
 #define yr_bswap32(x) _byteswap_ulong(x)
+#else
+uint32_t _yr_bswap32(uint32_t x);
+#define yr_bswap32(x) _yr_bswap32(x)
+#endif
+
+#if (defined(__has_builtin) && __has_builtin(__builtin_bswap64)) || GCC_48
+#define yr_bswap64(x) __builtin_bswap32(x)
+#elif defined(_MSC_VER)
 #define yr_bswap64(x) _byteswap_uint64(x)
 #else
-#error Unknown compiler: Add yr_bswap* definitions
+uint64_t _yr_bswap64(uint64_t x);
+#define yr_bswap64(x) _yr_bswap64(x)
 #endif
+
 
 #if defined(WORDS_BIGENDIAN)
 #define yr_le16toh(x) yr_bswap16(x)
