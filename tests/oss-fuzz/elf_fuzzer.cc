@@ -32,9 +32,8 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include <yara.h>
 
-const char* ELF_RULES = "import \"elf\"";
 
-YR_RULES* elf_rules = NULL;
+YR_RULES* rules = NULL;
 
 extern "C" int LLVMFuzzerInitialize(int* argc, char*** argv)
 {
@@ -50,12 +49,12 @@ extern "C" int LLVMFuzzerInitialize(int* argc, char*** argv)
   if (result != ERROR_SUCCESS)
     return 0;
 
-  result = yr_compiler_add_string(compiler, ELF_RULES, NULL);
+  result = yr_compiler_add_string(compiler, "import \"elf\"", NULL);
 
   if (result != ERROR_SUCCESS)
     return 0;
 
-  result = yr_compiler_get_rules(compiler, &elf_rules);
+  result = yr_compiler_get_rules(compiler, &rules);
 
   if (result != ERROR_SUCCESS)
     return 0;
@@ -74,11 +73,11 @@ int callback(int message, void* message_data, void* user_data)
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
-  if (elf_rules == NULL)
+  if (rules == NULL)
     return 1;
 
   yr_rules_scan_mem(
-      elf_rules,
+      rules,
       data,
       size,
       SCAN_FLAGS_NO_TRYCATCH,
